@@ -23,3 +23,11 @@ web-build/
 
 expo-env.d.ts
 # @end expo-cli
+
+# Python virtualenv (lives at the repo root; backend/ has its own ignore rules)
+venv/
+.venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
