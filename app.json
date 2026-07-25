@@ -1,0 +1,101 @@
+{
+  "expo": {
+    "name": "Accounting Client",
+    "slug": "accounting-client",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "accountingapp",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/images/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F8FAFC"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.accounting.client",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Capture receipt photos for expense tracking.",
+        "NSMicrophoneUsageDescription": "Record voice notes for expense entries.",
+        "NSPhotoLibraryUsageDescription": "Select receipt photos from your library.",
+        "NSFaceIDUsageDescription": "Unlock the app with Face ID for quick secure access."
+      },
+      "associatedDomains": [
+        "applinks:accounting.example.com"
+      ]
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "backgroundColor": "#F8FAFC"
+      },
+      "package": "com.accounting.client",
+      "usesCleartextTraffic": true,
+      "permissions": [
+        "CAMERA",
+        "RECORD_AUDIO",
+        "USE_BIOMETRIC",
+        "USE_FINGERPRINT"
+      ],
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "accountingapp",
+              "host": "invite"
+            },
+            {
+              "scheme": "https",
+              "host": "accounting.example.com",
+              "pathPrefix": "/invite"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Accounting Client to access your camera for receipt capture."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Accounting Client to access your photos for receipt upload."
+        }
+      ],
+      [
+        "expo-av",
+        {
+          "microphonePermission": "Allow Accounting Client to access your microphone for voice notes."
+        }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Allow Accounting Client to use Face ID for secure app unlock."
+        }
+      ],
+      "expo-asset"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
